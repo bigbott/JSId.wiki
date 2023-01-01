@@ -17,4 +17,18 @@ Also, I have a DIY attitude, so here we are.
 
 ### [Demo](https://phoneparator.com/jsid/)
 
+### Framework or template?
+I tried to make it a framework, i.e. make it possible to use it without any code changes. It kinda worked but given that system is complicated and the code was not so heavily tested, it should be considered a template anyway. 
+
+### How is authentication performed? 
+JSId uses custom encrypted JWT as access_token. By custom, I mean that we can generate any JSON we like, encrypt it with AES, and use the result string as access_token. 
+
+Why encrypted and not signed? In the context of client-server authentication with no third party involved, signing has no sense. 
+
+Why don't use the standard JWT library? Standardization is good, but again in the context of client-server authentication seems to be redundant. 
+
+### Regular email/password authentication flow
+1. After registration new user is created in DB with fields: email, password, id (among others)
+
+
 
