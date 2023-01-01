@@ -32,8 +32,17 @@ Why don't use the standard JWT library? Standardization is good, but again in th
 2. After login server generates two tokens: 
     * access_token `{"id": 12345, "role": "regular_user" }` encrypted and Base64 encoded
     * refresh_token `12345` encrypted and Base64 encoded
-    those tokens are then sent to the client as cookies: access_token with short expiration, refresh token with a long expiration. 
+    
+    Those tokens are then sent to the client as cookies: access_token with short expiration, and refresh_token with a long expiration. 
+    
     Also `user.isLoggedIn` flag is set to 1 (true) in DB. 
+3. When a user tries to access login protected page (or AJAX route) JSId filter:
+       * looks for access_token cookie. If present, the filter tries to decrypt it. In case of success, the filter renews the cookies and passes the 
+         request to a servlet to process. 
+       * If access_token cookie is expired, the filter looks for refresh_token. If present, the filter tries to decrypt it, get id and find related user. 
+         If the user is found filter creates a new access_token cookie, renews refresh_token cookie, and passes the request to the servlet (or another 
+          filter if any). 
+         If the refresh_token cookie is not there (expired) filter sends a response to the client with a `login_required` message.    
 
 
 
