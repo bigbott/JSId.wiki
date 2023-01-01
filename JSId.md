@@ -28,7 +28,13 @@ Why encrypted and not signed? In the context of client-server authentication wit
 Why don't use the standard JWT library? Standardization is good, but again in the context of client-server authentication seems to be redundant. 
 
 ### Regular email/password authentication flow
-1. After registration new user is created in DB with fields: email, password, id (among others)
+1. After registration new user is created in DB with fields: email, password, id (among others).
+2. After login server generates two tokens: 
+    * access_token `{"id": 12345, "role": "regular_user" }` encrypted and Base64 encoded
+    * refresh_token `12345` encrypted and Base64 encoded
+    those tokens are then sent to the client as cookies: access_token with short expiration, refresh token with a long expiration. 
+    Also `user.isLoggedIn` flag is set to 1 (true) in DB. 
+
 
 
 
