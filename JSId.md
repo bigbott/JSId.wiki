@@ -80,4 +80,6 @@ For example, in demo application `authStrategy` is `none` and `include` is `Echo
 * `mailClientClass`  -  full name of a class that implements the `IMailClient` `interface` and sends verify email and change passwords emails to the 
                        user. The current value in the demo application - bigbott.demo.GoogleMailClient. To make this class work with your google account 
                        you should enable two-step identification and generate Application Specific password. [https://stackoverflow.com/questions/16601405/how-to-access-gmail-with-2-step-verification](https://stackoverflow.com/questions/16601405/how-to-access-gmail-with-2-step-verification) 
+
+* `tokenGeneratorClass` - full name of a class that implements the `IMailClient` `interface`
  
