@@ -61,6 +61,16 @@ Why don't use the standard JWT library? Standardization is good, but standard JW
 
 ### Configuration
 JSId Filter configured thru the filter's init parameters in `web.xml`. 
-* `authStrategy` - possible values `all` or `none`. All means that for all pages (routes, endpoints) login is required. None means that login is not required for any page.
-* `include` / 'exclude' Include is used with `authStrategy:none`. For those pages (routes, endpoints) specified in `include` login is required. `` 
+* `authStrategy` - possible values `all` or `none`. 
+       `All` means that for all pages (routes, endpoints) login is required. 
+       `None` means that login is not required for any page.
+* `include` / 'exclude' 
+        `Include` is used with `authStrategy:none`. For those pages (routes, endpoints) specified (comma separated) in `include` login is required. 
+        `Exclude` is used with `authStrategy:all`. For those pages specified in `exclude` login is not required. 
+
+        For example, in demo application `authStrategy` is `none` and `include` is `EchoWords` which is pathInfo part of URL /jsid/demo/EchoWord. 
+
+* `accessTokenMaxAge` specifies the expiration for access_token in seconds. 
+* `refreshTokenMaxAge` specifies the expiration for refresh_token in seconds. This parameter specifies the session duration, i.e. time of user inactivity 
+                       after which the user will be forced to re-login. It
  
