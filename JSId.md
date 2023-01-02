@@ -43,8 +43,8 @@ Why don't use the standard JWT library? Standardization is good, but standard JW
        * looks for access_token cookie. If present, the filter tries to decrypt it. In case of success, the filter renews the cookies and passes the 
          request to a servlet to process. 
 
-       * If access_token cookie is expired, the filter looks for refresh_token. If present, the filter tries to decrypt it, get id and find the related user. 
-         If the user is found filter creates a new access_token cookie, renews refresh_token cookie, and passes the request to the servlet (or another 
+       * If the access_token cookie is expired, the filter looks for refresh_token. If present, the filter tries to decrypt it, get id and find the related user. 
+         If the user is found filter creates a new access_token cookie, renews the refresh_token cookie, and passes the request to the servlet (or another 
           filter if any). 
 
        *  If the refresh_token cookie is not there (expired) filter sends a response to the client with a `login_required` message.   
@@ -56,5 +56,9 @@ Why don't use the standard JWT library? Standardization is good, but standard JW
 1. When the user logged in for the first time with Facebook or Google new user is created in DB. The Password field is empty. The special field `user.isFacebookUser` or `user.isGoogleUser` is set to 1 (true). Access_token and refresh_token cookies are created and sent to the client.  
   Also `user.isLoggedIn` flag is set to 1 (true) in DB. 
 
- The rest of authentication flow for Facebook/Google logged in user is actually the same as for user logged in with email password  
+ The rest of the authentication flow for Facebook/Google logged in user is actually the same as for the user logged in with email and password.
+
+### Configuration
+JSId Filter configured thru the filter's init parameters in `web.xml`. 
+* `authStrategy` - possible values `all` or `none`. 
  
