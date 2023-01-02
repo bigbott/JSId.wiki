@@ -6,6 +6,7 @@ It supports all operations which would be expected from such a system:
 * change password
 * login with Facebook or Google
 * logout
+
 JSId consists of a jQuery plugin on the client side and a Java Servlet Filter on the server side. 
 
 ### Why?
