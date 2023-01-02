@@ -41,14 +41,14 @@ Why don't use the standard JWT library? Standardization is good, but standard JW
     Also `user.isLoggedIn` flag is set to 1 (true) in DB. 
 3. When a user tries to access login protected page (or AJAX route) JSId filter:
 
-       * looks for access_token cookie. If present, the filter tries to decrypt it. In case of success, the filter renews the cookies and passes the 
+  * looks for access_token cookie. If present, the filter tries to decrypt it. In case of success, the filter renews the cookies and passes the 
          request to a servlet to process. 
 
-       * If the access_token cookie is expired, the filter looks for refresh_token. If present, the filter tries to decrypt it, get id and find the related user. 
+  * If the access_token cookie is expired, the filter looks for refresh_token. If present, the filter tries to decrypt it, get id and find the related user. 
          If the user is found filter creates a new access_token cookie, renews the refresh_token cookie, and passes the request to the servlet (or another 
           filter if any). 
 
-       *  If the refresh_token cookie is not there (expired) filter sends a response to the client with a `login_required` message.   
+  *  If the refresh_token cookie is not there (expired) filter sends a response to the client with a `login_required` message.   
           Also, the `user.isLoggedIn` flag is set to false.  
 
 
