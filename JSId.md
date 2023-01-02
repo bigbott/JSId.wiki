@@ -68,9 +68,16 @@ JSId Filter configured thru the filter's init parameters in `web.xml`.
         `Include` is used with `authStrategy:none`. For those pages (routes, endpoints) specified (comma separated) in `include` login is required. 
         `Exclude` is used with `authStrategy:all`. For those pages specified in `exclude` login is not required. 
 
-        For example, in demo application `authStrategy` is `none` and `include` is `EchoWords` which is pathInfo part of URL /jsid/demo/EchoWord. 
+For example, in demo application `authStrategy` is `none` and `include` is `EchoWords` which is pathInfo part of URL /jsid/demo/EchoWords. 
 
 * `accessTokenMaxAge` specifies the expiration for access_token in seconds. 
-* `refreshTokenMaxAge` specifies the expiration for refresh_token in seconds. This parameter specifies the session duration, i.e. time of user inactivity 
-                       after which the user will be forced to re-login. It
+* `refreshTokenMaxAge` specifies the expiration for refresh_token in seconds. This parameter actually specifies the session duration, i.e. time of user 
+                       inactivity after which the user will be forced to re-login. 
+
+* `userManagerClass` - full name of a class that implements the `IUserManager` `interface` and manages user basic operations: create, get, update. 
+                       The current value in the demo application -  bigbott.demo.InMemoryUserManager. In a real application, it should be replaced with 
+                       one of the following: MongoUserManager, OracleUserManager, or MySqlUserManager.  
+* `mailClientClass`  -  full name of a class that implements the `IMailClient` `interface` and sends verify email and change passwords emails to the 
+                       user. The current value in the demo application - bigbott.demo.GoogleMailClient. To make this class work with your google account 
+                       you should enable two-step identification and generate Application Specific password. [https://stackoverflow.com/questions/16601405/how-to-access-gmail-with-2-step-verification](https://stackoverflow.com/questions/16601405/how-to-access-gmail-with-2-step-verification) 
  
