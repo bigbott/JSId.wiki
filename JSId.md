@@ -18,6 +18,7 @@ Amazon Cognito was obviously a simpler option, but expensive.  $250 for the seco
 Also, I have a DIY attitude, so here we are. 
 
 ### [Demo](https://phoneparator.com/jsid/)
+The demo is based on the JRPC demo and literally consists of two AJAX call examples from which one requires login. 
 
 ### Framework or template?
 I tried to make it a framework, i.e. make it possible to use without any code changes. It kind of worked but given that system is complicated and the code was not so heavily tested, it should be considered a template anyway. 
@@ -60,5 +61,6 @@ Why don't use the standard JWT library? Standardization is good, but standard JW
 
 ### Configuration
 JSId Filter configured thru the filter's init parameters in `web.xml`. 
-* `authStrategy` - possible values `all` or `none`. 
+* `authStrategy` - possible values `all` or `none`. All means that for all pages (routes, endpoints) login is required. None means that login is not required for any page.
+* `include` / 'exclude' Include is used with `authStrategy:none`. For those pages (routes, endpoints) specified in `include` login is required. `` 
  
