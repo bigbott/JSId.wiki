@@ -83,5 +83,21 @@ For example, in demo application `authStrategy` is `none` and `include` is `Echo
                        user. The current value in the demo application - bigbott.demo.GoogleMailClient. To make this class work with your google account 
                        you should enable two-step identification and generate Application Specific password. [https://stackoverflow.com/questions/16601405/how-to-access-gmail-with-2-step-verification](https://stackoverflow.com/questions/16601405/how-to-access-gmail-with-2-step-verification) 
 
-* `tokenGeneratorClass` - full name of a class that implements the `IMailClient` `interface`
+* `tokenGeneratorClass` - full name of a class that implements the `ITokenGenerator` `interface` and generates access and refresh tokens. 
+
+### Getting started
+The best way to start with JSIdis to download the JSId-example project from github. If you don't use Netbeans your IDE should have 
+"Create a project from existing sources" option. Otherwise, please, change IDE or just copy-paste the code manually. 
+JSId-example project contains full demo code (client and server). 
+
+### More simple Java frameworks
+**[JPaS](https://github.com/bigbott/jpas)** - stands for Java Pages Simplified. It is a simple web mini framework intended to create multi-page applications, i.e. applications that know
+       how to process GET requests, created by the user clicking a link or bookmark. It does not use any templates e.g. JSP, Velocity, Thymeleaf, etc.
+       Instead, it parses plain HTML at server start time using JSoup and modifies them thru Java API at request time. (not finished yet)   
+
+**[JRPC](https://github.com/bigbott/jrpc)** - JRPC is a Java JSON-RPC over HTTP web(*) mini framework. 
+           *It can be used for creating back-ends for SPA web apps, mobile apps, desktop apps - any app that sends/receives JSON over HTTP.  
+
+### License
+MIT license. 
  
