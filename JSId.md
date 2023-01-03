@@ -41,8 +41,6 @@ Why don't use the standard JWT library? Standardization is good, but standard JW
     Also `user.isLoggedIn` flag is set to 1 (true) in DB. 
 3. When a user tries to access login protected page (or AJAX route) JSId filter:
 
-  * checks the `user.isLoggedIn` field. If it equals `0` (false) filter destroys access_token and refresh_token cookies, then sends response with `login_regquired` message.
-
   * looks for access_token cookie. If present, the filter tries to decrypt it. In case of success, the filter renews the cookies and passes the 
          request to a servlet to process. 
 
