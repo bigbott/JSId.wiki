@@ -91,7 +91,7 @@ JSId-example project contains full demo code (client and server).
 ### More simple Java frameworks
 **[JPaS](https://github.com/bigbott/jpas)** - stands for Java Pages Simplified. It is a simple web mini framework intended to create multi-page applications, i.e. applications that know
        how to process GET requests, created by the user clicking a link or bookmark. It does not use any templates e.g. JSP, Velocity, Thymeleaf, etc.
-       Instead, it parses plain HTML at server start time using JSoup and modifies them thru Java API at request time. (not finished yet)   
+       Instead, it parses plain HTML at server start time using JSoup and modifies them thru Java API at request time. 
 
 **[JRPC](https://github.com/bigbott/jrpc)** - JRPC is a Java JSON-RPC over HTTP web(*) mini framework. 
            *It can be used for creating back-ends for SPA web apps, mobile apps, desktop apps - any app that sends/receives JSON over HTTP.  
