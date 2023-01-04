@@ -19,6 +19,7 @@ Also, I have a DIY (RTW) attitude, so here we are.
 
 ### [Demo](https://phoneparator.com/jsid/)
 The demo is based on the [JRPC](https://github.com/bigbott/jrpc) demo and literally consists of two AJAX call examples from which one requires login. 
+Verify email and Reset password will not work on demo, as I have changed the password following some suspicious activity.  
 
 ### Framework or template?
 I tried to make it a framework, i.e. make it possible to use without any code changes. It kind of worked but given that system is complicated and the code was not so heavily tested, it should be considered a template anyway. 
